@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Nutricionista</title>
+<link rel="stylesheet" href="../cardapiotemplate/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>Login Nutricionista</h1>
+    </div>
+
+    <div class="content" style="max-width:400px; margin:50px auto;">
+        <h2>Entrar</h2>
+        <form id="loginForm">
+            <label for="usuario">Usuário:</label>
+            <input type="text" id="usuario" placeholder="Digite seu usuário" required>
+
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" placeholder="Digite sua senha" required>
+
+            <button type="submit" class="btn-submit">🔑 Entrar</button>
+        </form>
+        <p id="mensagemErro" style="color:red; margin-top:10px; display:none;"></p>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const mensagemErro = document.getElementById("mensagemErro");
+
+        loginForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const usuario = document.getElementById("usuario").value.trim();
+            const senha = document.getElementById("senha").value.trim();
+
+            // Aqui vamos mandar para o backend (Flask) validar
+            fetch("/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ usuario, senha })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    // Redireciona para o index principal
+                    window.location.href = "/cardapiotemplate/index.html";
+                } else {
+                    mensagemErro.textContent = "Usuário ou senha incorretos!";
+                    mensagemErro.style.display = "block";
+                }
+            })
+            .catch(err => {
+                mensagemErro.textContent = "Erro na conexão com o servidor.";
+                mensagemErro.style.display = "block";
+            });
+        });
+    </script>
+</body>
+</html>

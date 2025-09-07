@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardápio Mensal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>Cardápio Mensal</h1>
+        <div class="tabs">
+            <div class="tab active" data-tab="lancar">Lançar Cardápio</div>
+            <div class="tab" data-tab="cadastrar">Cadastrar Itens</div>
+            <div class="tab" data-tab="visualizar">Visualizar Cardápio</div>
+            <div class="tab" data-tab="gerenciar">Gerenciar Dados</div>
+        </div>
+    </div>
+
+    <!-- -------- Lançar Cardápio -------- -->
+    <div id="lancar" class="content">
+        <h2>Lançar Cardápio</h2>
+        <form id="formCardapio">
+            <label for="dataCardapio">Escolha a data:</label>
+            <input type="date" id="dataCardapio" required>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🍛 Guarnição</h3>
+                    <select id="guarnicao"></select>
+                </div>
+                <div class="card">
+                    <h3>🥗 Salada</h3>
+                    <select id="salada"></select>
+                </div>
+                <div class="card">
+                    <h3>🥩 Proteína</h3>
+                    <select id="proteina"></select>
+                </div>
+                <div class="card">
+                    <h3>🥔 Carboidrato 1</h3>
+                    <select id="carbo1"></select>
+                </div>
+                <div class="card">
+                    <h3>🍝 Carboidrato 2</h3>
+                    <select id="carbo2"></select>
+                </div>
+                <div class="card">
+                    <h3>🫘 Leguminosa</h3>
+                    <select id="leguminosa"></select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">💾 Salvar Cardápio</button>
+        </form>
+    </div>
+
+    <!-- -------- Cadastrar Itens -------- -->
+    <div id="cadastrar" class="content hidden">
+        <h2>Cadastrar Itens</h2>
+        <label for="categoria">Categoria</label>
+        <select id="categoria">
+            <option value="guarnicao">Guarnição</option>
+            <option value="salada">Salada</option>
+            <option value="proteina">Proteína</option>
+            <option value="carbo1">Carboidrato 1</option>
+            <option value="carbo2">Carboidrato 2</option>
+            <option value="leguminosa">Leguminosa</option>
+        </select>
+        <input type="text" id="novoItem" placeholder="Nome do item">
+        <button id="adicionarItem" class="btn-submit">➕ Adicionar Item</button>
+        <button class="btn-submit" onclick="document.querySelector('.tab[data-tab=gerenciar]').click()">🛠️ Gerenciar Dados</button>
+    </div>
+
+    <!-- -------- Gerenciar Dados -------- -->
+    <div id="gerenciar" class="content hidden">
+        <h2>Gerenciar Itens Cadastrados</h2>
+        <div id="listaItens" class="card-grid"></div>
+    </div>
+
+    <!-- -------- Visualizar Cardápio -------- -->
+    <div id="visualizar" class="content hidden">
+        <h2>Cardápio Mensal</h2>
+
+        <div class="pdf-buttons">
+            <label for="dataPDF">Escolha a data:</label>
+            <input type="date" id="dataPDF">
+            <button id="gerarPDFDia" class="btn-submit">📄 Gerar PDF do Dia</button>
+            <button id="gerarPDFMes" class="btn-submit">📄 Gerar PDF do Mês</button>
+        </div>
+
+        <div id="cardapioDia" class="card-grid"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Cardapio. Todos os direitos reservados. Autor: Genário Sousa</p>
+        <p><a href="#">Sobre Nós</a> | <a href="#">Contactos</a></p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
